@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechFlow — حلول تقنية متكاملة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--green:#16a34a;--green-light:#22c55e;--dark:#0f172a;--gray:#64748b;--light:#f8fafc;}
+  body{font-family:'Cairo',sans-serif;background:#fff;color:var(--dark);}
+
+  /* NAV */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 80px;border-bottom:1px solid #e2e8f0;position:sticky;top:0;background:#fff;z-index:100;}
+  .logo{font-size:24px;font-weight:900;color:var(--dark);}
+  .logo span{color:var(--green);}
+  .nav-links{display:flex;gap:32px;list-style:none;}
+  .nav-links a{text-decoration:none;color:var(--gray);font-size:15px;font-weight:600;}
+  .nav-links a:hover{color:var(--green);}
+  .btn-nav{background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;border:none;cursor:pointer;}
+  .btn-nav:hover{background:#15803d;}
+
+  /* HERO */
+  .hero{padding:100px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;background:linear-gradient(135deg,#f0fdf4 0%,#fff 60%);}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:#dcfce7;color:var(--green);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:24px;}
+  .hero h1{font-size:52px;font-weight:900;line-height:1.2;margin-bottom:20px;}
+  .hero h1 span{color:var(--green);}
+  .hero p{font-size:18px;color:var(--gray);line-height:1.9;margin-bottom:36px;}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{background:var(--green);color:#fff;padding:14px 32px;border-radius:10px;font-family:'Cairo',sans-serif;font-size:16px;font-weight:700;border:none;cursor:pointer;}
+  .btn-secondary{background:#fff;color:var(--dark);padding:14px 32px;border-radius:10px;font-family:'Cairo',sans-serif;font-size:16px;font-weight:700;border:2px solid #e2e8f0;cursor:pointer;}
+  .hero-visual{background:var(--dark);border-radius:20px;padding:32px;position:relative;overflow:hidden;}
+  .hero-visual::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:var(--green);border-radius:50%;opacity:0.15;}
+  .code-line{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .code-dot{width:10px;height:10px;border-radius:50%;}
+  .code-text{font-family:monospace;font-size:14px;color:#94a3b8;}
+  .code-text .kw{color:#86efac;}
+  .code-text .fn{color:#60a5fa;}
+  .code-text .str{color:#fcd34d;}
+
+  /* STATS */
+  .stats{padding:60px 80px;background:var(--dark);display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center;}
+  .stat-num{font-size:42px;font-weight:900;color:var(--green-light);}
+  .stat-label{font-size:14px;color:#94a3b8;margin-top:6px;}
+
+  /* FEATURES */
+  .features{padding:100px 80px;}
+  .section-tag{color:var(--green);font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;}
+  .section-title{font-size:38px;font-weight:900;margin-bottom:16px;}
+  .section-sub{font-size:17px;color:var(--gray);max-width:560px;line-height:1.8;margin-bottom:60px;}
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .feature-card{border:1.5px solid #e2e8f0;border-radius:16px;padding:28px;transition:all .2s;}
+  .feature-card:hover{border-color:var(--green);transform:translateY(-4px);}
+  .feature-icon{width:52px;height:52px;background:#dcfce7;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;}
+  .feature-card h3{font-size:18px;font-weight:700;margin-bottom:10px;}
+  .feature-card p{font-size:14px;color:var(--gray);line-height:1.8;}
+
+  /* PROJECTS */
+  .projects{padding:100px 80px;background:var(--light);}
+  .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;}
+  .project-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;}
+  .project-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:48px;}
+  .project-body{padding:20px;}
+  .project-tag{font-size:11px;font-weight:700;color:var(--green);background:#dcfce7;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:10px;}
+  .project-body h3{font-size:16px;font-weight:700;margin-bottom:6px;}
+  .project-body p{font-size:13px;color:var(--gray);line-height:1.7;}
+
+  /* PROCESS */
+  .process{padding:100px 80px;}
+  .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;position:relative;}
+  .process-steps::before{content:'';position:absolute;top:28px;right:12.5%;width:75%;height:2px;background:#e2e8f0;z-index:0;}
+  .process-step{text-align:center;position:relative;z-index:1;}
+  .step-circle{width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+  .process-step h3{font-size:15px;font-weight:700;margin-bottom:8px;}
+  .process-step p{font-size:13px;color:var(--gray);padding:0 10px;line-height:1.7;}
+
+  /* CTA */
+  .cta{padding:100px 80px;background:var(--dark);text-align:center;}
+  .cta h2{font-size:42px;font-weight:900;color:#fff;margin-bottom:16px;}
+  .cta p{font-size:18px;color:#94a3b8;margin-bottom:40px;}
+  .btn-cta{background:var(--green);color:#fff;padding:16px 48px;border-radius:12px;font-family:'Cairo',sans-serif;font-size:18px;font-weight:700;border:none;cursor:pointer;}
+
+  /* FOOTER */
+  footer{padding:40px 80px;background:#0a0f1a;color:#64748b;display:flex;justify-content:space-between;align-items:center;font-size:14px;}
+  footer .logo{color:#fff;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Tech<span>Flow</span></div>
+  <ul class="nav-links">
+    <li><a href="#">الخدمات</a></li>
+    <li><a href="#">أعمالنا</a></li>
+    <li><a href="#">من نحن</a></li>
+    <li><a href="#">تواصل</a></li>
+  </ul>
+  <button class="btn-nav">ابدأ مشروعك</button>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-badge">🚀 نبني مستقبلك الرقمي</div>
+    <h1>حلول تقنية <span>تُحوِّل</span> أفكارك إلى واقع</h1>
+    <p>نصمم ونطور مواقع وتطبيقات احترافية بأحدث التقنيات — React، Node.js، وأكثر. مشروعك في أيدٍ أمينة.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">ابدأ مشروعك الآن</button>
+      <button class="btn-secondary">شاهد أعمالنا</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="code-line"><div class="code-dot" style="background:#ef4444"></div><div class="code-dot" style="background:#f59e0b"></div><div class="code-dot" style="background:#22c55e"></div></div>
+    <div class="code-line"><div class="code-text"><span class="kw">import</span> React <span class="kw">from</span> <span class="str">'react'</span></div></div>
+    <div class="code-line"><div class="code-text"><span class="kw">const</span> <span class="fn">App</span> = () => {</div></div>
+    <div class="code-line" style="padding-right:20px"><div class="code-text"><span class="kw">return</span> (</div></div>
+    <div class="code-line" style="padding-right:40px"><div class="code-text">&lt;<span class="fn">div</span> className=<span class="str">"hero"</span>&gt;</div></div>
+    <div class="code-line" style="padding-right:60px"><div class="code-text">&lt;<span class="fn">h1</span>&gt;مرحباً بك&lt;/<span class="fn">h1</span>&gt;</div></div>
+    <div class="code-line" style="padding-right:40px"><div class="code-text">&lt;/<span class="fn">div</span>&gt;</div></div>
+    <div class="code-line" style="padding-right:20px"><div class="code-text">)</div></div>
+    <div class="code-line"><div class="code-text">}</div></div>
+    <div class="code-line"><div class="code-text"><span class="kw">export default</span> <span class="fn">App</span></div></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div><div class="stat-num">+120</div><div class="stat-label">مشروع منجز</div></div>
+  <div><div class="stat-num">98%</div><div class="stat-label">رضا العملاء</div></div>
+  <div><div class="stat-num">+50</div><div class="stat-label">عميل سعيد</div></div>
+  <div><div class="stat-num">3</div><div class="stat-label">سنوات خبرة</div></div>
+</section>
+
+<section class="features">
+  <div class="section-tag">خدماتنا</div>
+  <div class="section-title">كل ما تحتاجه في مكان واحد</div>
+  <div class="section-sub">نقدم حلولاً تقنية متكاملة تناسب أعمال الجميع — من الشركات الناشئة إلى المؤسسات الكبرى.</div>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon">🌐</div><h3>تطوير المواقع</h3><p>مواقع سريعة واحترافية باستخدام React.js وأحدث تقنيات الويب.</p></div>
+    <div class="feature-card"><div class="feature-icon">📱</div><h3>تطبيقات الجوال</h3><p>تطبيقات iOS وAndroid بتجربة مستخدم سلسة ومميزة.</p></div>
+    <div class="feature-card"><div class="feature-icon">🛒</div><h3>المتاجر الإلكترونية</h3><p>متاجر متكاملة مع بوابات الدفع وإدارة المخزون.</p></div>
+    <div class="feature-card"><div class="feature-icon">🎨</div><h3>تصميم UI/UX</h3><p>واجهات جذابة تحوّل الزوار إلى عملاء بثقة.</p></div>
+    <div class="feature-card"><div class="feature-icon">⚡</div><h3>تحسين الأداء</h3><p>نجعل موقعك أسرع وأكثر كفاءة لتجربة لا تُنسى.</p></div>
+    <div class="feature-card"><div class="feature-icon">🔒</div><h3>الأمن والحماية</h3><p>نحمي بياناتك وموقعك بأحدث معايير الأمان الرقمي.</p></div>
+  </div>
+</section>
+
+<section class="projects">
+  <div class="section-tag">أعمالنا</div>
+  <div class="section-title">مشاريع نفخر بها</div>
+  <div class="projects-grid">
+    <div class="project-card"><div class="project-img" style="background:#dbeafe">🏪</div><div class="project-body"><div class="project-tag">متجر إلكتروني</div><h3>ShopEase</h3><p>متجر متكامل بـ React مع لوحة تحكم ودفع إلكتروني.</p></div></div>
+    <div class="project-card"><div class="project-img" style="background:#dcfce7">📊</div><div class="project-body"><div class="project-tag">لوحة تحكم</div><h3>AdminPro</h3><p>داشبورد احترافي لإدارة الأعمال مع رسوم بيانية.</p></div></div>
+    <div class="project-card"><div class="project-img" style="background:#fef9c3">🏥</div><div class="project-body"><div class="project-tag">موقع طبي</div><h3>HealthCare+</h3><p>منصة حجز مواعيد طبية مع نظام إشعارات.</p></div></div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="section-tag">كيف نعمل</div>
+  <div class="section-title">من الفكرة إلى الإطلاق</div>
+  <div class="process-steps">
+    <div class="process-step"><div class="step-circle">1</div><h3>نفهم فكرتك</h3><p>نستمع إلى احتياجاتك ونضع خطة واضحة</p></div>
+    <div class="process-step"><div class="step-circle">2</div><h3>نصمم الواجهة</h3><p>نقدم تصميمات جذابة لاعتمادك</p></div>
+    <div class="process-step"><div class="step-circle">3</div><h3>نطور المشروع</h3><p>نكتب كوداً نظيفاً وقابلاً للتطوير</p></div>
+    <div class="process-step"><div class="step-circle">4</div><h3>نُطلق ونتابع</h3><p>نضمن لك إطلاقاً ناجحاً وصيانة مستمرة</p></div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>جاهز لبناء مشروعك؟</h2>
+  <p>تواصل معنا اليوم واحصل على استشارة مجانية</p>
+  <button class="btn-cta">ابدأ الآن — مجاناً</button>
+</section>
+
+<footer>
+  <div class="logo">Tech<span style="color:var(--green)">Flow</span></div>
+  <div>© 2025 TechFlow. جميع الحقوق محفوظة.</div>
+</footer>
+
+</body>
+</html>

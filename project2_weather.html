@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyView — تطبيق الطقس</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Cairo',sans-serif;min-height:100vh;background:linear-gradient(145deg,#0c1445 0%,#1a237e 40%,#283593 70%,#1565c0 100%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:40px 20px;}
+
+  .app-title{font-size:32px;font-weight:900;margin-bottom:8px;letter-spacing:-0.5px;}
+  .app-title span{color:#60a5fa;}
+  .subtitle{font-size:15px;color:#93c5fd;margin-bottom:32px;}
+
+  /* SEARCH */
+  .search-box{display:flex;gap:0;margin-bottom:40px;width:100%;max-width:480px;}
+  .search-box input{flex:1;padding:14px 20px;border:none;border-radius:12px 0 0 12px;font-family:'Cairo',sans-serif;font-size:15px;background:rgba(255,255,255,0.15);color:#fff;outline:none;backdrop-filter:blur(10px);}
+  .search-box input::placeholder{color:#93c5fd;}
+  .search-box button{padding:14px 20px;background:#3b82f6;border:none;border-radius:0 12px 12px 0;cursor:pointer;font-size:18px;}
+  .search-box button:hover{background:#2563eb;}
+
+  /* MAIN CARD */
+  .weather-card{background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);border-radius:24px;padding:40px;width:100%;max-width:480px;text-align:center;margin-bottom:20px;}
+  .city-name{font-size:28px;font-weight:700;margin-bottom:4px;}
+  .country{font-size:14px;color:#93c5fd;margin-bottom:24px;}
+  .weather-icon{font-size:96px;margin-bottom:16px;line-height:1;}
+  .temp{font-size:80px;font-weight:900;line-height:1;margin-bottom:8px;}
+  .temp sup{font-size:36px;font-weight:400;}
+  .condition{font-size:20px;color:#bfdbfe;margin-bottom:32px;font-weight:600;}
+  .weather-details{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .detail{background:rgba(255,255,255,0.1);border-radius:14px;padding:16px 8px;}
+  .detail-icon{font-size:24px;margin-bottom:8px;}
+  .detail-value{font-size:20px;font-weight:700;}
+  .detail-label{font-size:12px;color:#93c5fd;margin-top:4px;}
+
+  /* FORECAST */
+  .forecast{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:100%;max-width:480px;}
+  .forecast-day{background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:16px 8px;text-align:center;}
+  .forecast-day.active{background:rgba(59,130,246,0.4);border-color:#60a5fa;}
+  .day-name{font-size:12px;color:#93c5fd;font-weight:600;margin-bottom:10px;}
+  .day-icon{font-size:28px;margin-bottom:8px;}
+  .day-temp{font-size:18px;font-weight:700;}
+  .day-low{font-size:12px;color:#93c5fd;margin-top:2px;}
+</style>
+</head>
+<body>
+
+<div class="app-title">Sky<span>View</span></div>
+<div class="subtitle">تطبيق الطقس الذكي — بـ React.js</div>
+
+<div class="search-box">
+  <input type="text" id="cityInput" placeholder="ابحث عن مدينة..." value="القاهرة">
+  <button onclick="updateWeather()">🔍</button>
+</div>
+
+<div class="weather-card">
+  <div class="city-name" id="cityName">القاهرة</div>
+  <div class="country" id="countryName">مصر 🇪🇬</div>
+  <div class="weather-icon" id="weatherIcon">☀️</div>
+  <div class="temp" id="tempVal">32<sup>°C</sup></div>
+  <div class="condition" id="conditionText">مشمس ودافئ</div>
+  <div class="weather-details">
+    <div class="detail"><div class="detail-icon">💧</div><div class="detail-value" id="humidity">28%</div><div class="detail-label">الرطوبة</div></div>
+    <div class="detail"><div class="detail-icon">💨</div><div class="detail-value" id="wind">18 km/h</div><div class="detail-label">الرياح</div></div>
+    <div class="detail"><div class="detail-icon">👁️</div><div class="detail-value" id="visibility">10 km</div><div class="detail-label">الرؤية</div></div>
+  </div>
+</div>
+
+<div class="forecast">
+  <div class="forecast-day active"><div class="day-name">اليوم</div><div class="day-icon">☀️</div><div class="day-temp">32°</div><div class="day-low">22°</div></div>
+  <div class="forecast-day"><div class="day-name">الثلاثاء</div><div class="day-icon">⛅</div><div class="day-temp">29°</div><div class="day-low">21°</div></div>
+  <div class="forecast-day"><div class="day-name">الأربعاء</div><div class="day-icon">🌤️</div><div class="day-temp">31°</div><div class="day-low">23°</div></div>
+  <div class="forecast-day"><div class="day-name">الخميس</div><div class="day-icon">🌧️</div><div class="day-temp">25°</div><div class="day-low">18°</div></div>
+  <div class="forecast-day"><div class="day-name">الجمعة</div><div class="day-icon">☀️</div><div class="day-temp">33°</div><div class="day-low">24°</div></div>
+</div>
+
+<script>
+const cities = {
+  'القاهرة': {country:'مصر 🇪🇬', icon:'☀️', temp:32, condition:'مشمس ودافئ', humidity:'28%', wind:'18 km/h', visibility:'10 km'},
+  'الرياض': {country:'السعودية 🇸🇦', icon:'🌤️', temp:38, condition:'حار وجاف', humidity:'15%', wind:'12 km/h', visibility:'8 km'},
+  'دبي': {country:'الإمارات 🇦🇪', icon:'⛅', temp:35, condition:'غائم جزئياً', humidity:'55%', wind:'22 km/h', visibility:'12 km'},
+  'بيروت': {country:'لبنان 🇱🇧', icon:'🌧️', temp:22, condition:'ممطر خفيف', humidity:'78%', wind:'30 km/h', visibility:'5 km'},
+  'الكويت': {country:'الكويت 🇰🇼', icon:'☀️', temp:42, condition:'حار جداً وصافٍ', humidity:'10%', wind:'8 km/h', visibility:'15 km'},
+};
+
+function updateWeather() {
+  const city = document.getElementById('cityInput').value;
+  const data = cities[city] || {country:'غير معروفة 🌍', icon:'🌡️', temp: Math.floor(Math.random()*20+20), condition:'متغير', humidity: Math.floor(Math.random()*60+20)+'%', wind: Math.floor(Math.random()*30+5)+' km/h', visibility: Math.floor(Math.random()*10+5)+' km'};
+  document.getElementById('cityName').textContent = city;
+  document.getElementById('countryName').textContent = data.country;
+  document.getElementById('weatherIcon').textContent = data.icon;
+  document.getElementById('tempVal').innerHTML = data.temp+'<sup>°C</sup>';
+  document.getElementById('conditionText').textContent = data.condition;
+  document.getElementById('humidity').textContent = data.humidity;
+  document.getElementById('wind').textContent = data.wind;
+  document.getElementById('visibility').textContent = data.visibility;
+}
+document.getElementById('cityInput').addEventListener('keydown', e => { if(e.key==='Enter') updateWeather(); });
+</script>
+</body>
+</html>
